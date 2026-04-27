@@ -1,0 +1,24 @@
+[Unit]
+Description=Hermes Agent (NousResearch/hermes-agent)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=paperclip
+Group=paperclip
+WorkingDirectory=/var/lib/paperclip
+EnvironmentFile=/etc/paperclip/env
+# Hermes reads ~/.hermes/config.toml (i.e. /var/lib/paperclip/.hermes/config.toml).
+# `hermes serve` runs the long-lived API that the Paperclip adapter talks to.
+ExecStart=/usr/local/bin/hermes serve
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/paperclip /var/lib/hermes
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

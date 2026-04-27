@@ -1,0 +1,25 @@
+[Unit]
+Description=Paperclip (paperclipai/paperclip) — zero-human company orchestrator
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=paperclip
+Group=paperclip
+WorkingDirectory=/opt/paperclip
+EnvironmentFile=/etc/paperclip/env
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=5s
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/paperclip /var/lib/paperclip /var/lib/hermes
+ProtectHome=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

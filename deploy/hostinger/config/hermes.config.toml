@@ -1,0 +1,29 @@
+# Hermes Agent configuration — Hostinger kairodao deploy.
+# Rendered to /var/lib/paperclip/.hermes/config.toml by install.sh.
+# Env interpolation: install.sh sources /etc/paperclip/env before copying this file
+# via systemd EnvironmentFile, so ${KIMI_API_KEY} etc. are resolved at runtime by Hermes.
+
+[llm]
+provider = "openai"
+base_url = "${KIMI_BASE_URL}"
+api_key  = "${KIMI_API_KEY}"
+model    = "${KIMI_MODEL}"
+
+[security]
+approval_mode = "manual"
+# Tyr sandbox is Hermes's syscall/FS/network policy layer. Keep ON on public IPs.
+tyr.enabled = true
+
+[session]
+log_dir = "/var/lib/hermes/sessions"
+
+[server]
+# Bind API to loopback — Paperclip talks to Hermes via the local adapter.
+bind = "${HERMES_BIND}"
+
+[adapters.paperclip]
+# Whitelist the paperclip adapter's action namespace so Hermes will even offer
+# those tools for approval. All tools still require a click per call while
+# approval_mode = "manual".
+enabled = true
+allow = ["paperclip.*"]
